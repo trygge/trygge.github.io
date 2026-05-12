@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+  <html lang="sv">
+  <head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Claude Code - En guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+  :root{--bg:#0a0a0f;--surface:#111118;--border:#1e1e2e;--accent:#e8c97a;--accent2:#7ac4e8;--text:#e8e8f0;--muted:#6b6b80;--code-bg:#0d1117}
+  *{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+header{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 2rem;border-bottom:1px solid var(--border);overflow:hidden}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7rem);font-weight:900;line-height:1;max-width:14ch;opacity:0;animation:fadeUp .8s ease forwards .4s}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-label{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease forwards .2s}
+.hero-desc{margin-top:2rem;max-width:50ch;color:var(--muted);font-size:1.1rem;opacity:0;animation:fadeUp .8s ease forwards .6s}
+.hero-cta{margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease forwards .8s}
+.btn{display:inline-block;padding:.75rem 1.75rem;font-family:'DM Mono',monospace;font-size:.85rem;text-decoration:none;border-radius:2px;transition:all .2s}
+.btn-primary{background:var(--accent);color:#0a0a0f;font-weight:500}
+.btn-secondary{border:1px solid var(--border);color:var(--text)}
+.terminal{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(480px,90vw);background:var(--code-bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6);opacity:0;animation:fadeUp 1s ease forwards 1s}
+@media(max-width:900px){.terminal{display:none}}
+.term-bar{background:#1a1a28;padding:.75rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.term-title{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.term-body{padding:1.5rem;font-family:'DM Mono',monospace;font-size:.8rem;line-height:1.8}
+.term-line{opacity:0;animation:fadeIn .3s ease forwards}
+.term-line:nth-child(1){animation-delay:1.2s}.term-line:nth-child(2){animation-delay:1.6s}.term-line:nth-child(3){animation-delay:2s}.term-line:nth-child(4){animation-delay:2.4s}.term-line:nth-child(5){animation-delay:2.8s}.term-line:nth-child(6){animation-delay:3.2s}.term-line:nth-child(7){animation-delay:3.6s}
+.prompt{color:var(--accent2)}.cmd{color:var(--text)}.out{color:var(--muted)}.success{color:#5af78e}
+  main{max-width:1100px;margin:0 auto;padding:0 2rem}
+section{padding:6rem 0;border-bottom:1px solid var(--border)}
+.section-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5px;background:var(--border);border:1px solid var(--border);margin-top:4rem}
+.feature{background:var(--bg);padding:2.5rem;transition:background .2s}
+.feature:hover{background:var(--surface)}
+.feature-icon{font-size:1.5rem;margin-bottom:1rem}
+.feature h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:.75rem}
+.feature p{color:var(--muted);font-size:.95rem}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:1.5rem 2rem;font-family:'DM Mono',monospace;font-size:.85rem;line-height:1.8;overflow-x:auto;margin:2rem 0}
+.code-block .comment{color:#5a5a72}.code-block .fn{color:var(--accent)}
+.steps{margin-top:3rem}
+  .step{display:grid;grid-template-columns:3rem 1fr;gap:1.5rem;padding:2rem 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+  .step-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--border);line-height:1;padding-top:.25rem}
+.step h3{font-size:1.1rem;font-weight:500;margin-bottom:.5rem}
+.step p{color:var(--muted);font-size:.95rem}
+blockquote{border-left:2px solid var(--accent);padding:1rem 2rem;margin:3rem 0;font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--text)}
+footer{padding:3rem 2rem;text-align:center;font-family:'DM Mono',monospace;font-size:.75rem;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+</style>
+  </head>
+  <body>
+  <header>
+  <div style="max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:1">
+  <p class="hero-label">// Introduktion till</p>
+  <h1>Claude <em>Code</em></h1>
+  <p class="hero-desc">Ett kraftfullt kommandoradsverktyg fran Anthropic som later dig ha Claude som en direkt kollega i din kodbas.</p>
+  <div class="hero-cta">
+  <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" class="btn btn-primary">Officiell dokumentation</a>
+  <a href="#kom-igang" class="btn btn-secondary">Kom igang</a>
+  </div>
+  </div>
+  <div class="terminal">
+  <div class="term-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="term-title">terminal - claude</span></div>
+  <div class="term-body">
+  <div class="term-line"><span class="prompt">$ </span><span class="cmd">npm install -g @anthropic-ai/claude-code</span></div>
+  <div class="term-line"><span class="out">Installing Claude Code...</span></div>
+  <div class="term-line"><span class="success">Installation complete</span></div>
+  <div class="term-line">&nbsp;</div>
+  <div class="term-line"><span class="prompt">$ </span><span class="cmd">claude</span></div>
+  <div class="term-line"><span class="out">Welcome to Claude Code! How can I help?</span></div>
+  <div class="term-line"><span class="prompt">&gt; </span><span class="cmd">Forklara hur koden fungerar</span></div>
+  </div>
+  </div>
+  </header>
+  <main>
+  <section>
+  <p class="section-label">// 01 - Vad ar det</p>
+  <h2>AI direkt i din terminal</h2>
+<p style="max-width:60ch;color:var(--muted);font-size:1.05rem;">Claude Code ar ett agentic coding-verktyg. Den kan lasa filer, skriva kod och navigera i din kodbas.</p>
+<blockquote>"Det ar som att parprogrammera med en senior utvecklare som aldrig trottnar."</blockquote>
+<div class="features">
+<div class="feature"><div class="feature-icon">&#128193;</div><h3>Forstar hela kodbasen</h3><p>Laser dina filer och forstar strukturen i projektet.</p></div>
+  <div class="feature"><div class="feature-icon">&#9889;</div><h3>Kor kommandon</h3><p>Kan kora git, npm, pytest och andra verktyg direkt.</p></div>
+  <div class="feature"><div class="feature-icon">&#128257;</div><h3>Itererar sjalvstandigt</h3><p>Stoter den pa ett fel debuggar den och forsaker igen.</p></div>
+  <div class="feature"><div class="feature-icon">&#128274;</div><h3>Du har kontrollen</h3><p>Claude fragar alltid innan den gor kansliga andringar.</p></div>
+  </div>
+  </section>
+  <section id="kom-igang">
+  <p class="section-label">// 02 - Installation</p>
+  <h2>Kom igang pa tre minuter</h2>
+<div class="steps">
+<div class="step"><div class="step-num">01</div><div><h3>Installera via npm</h3><p>Du behover Node.js 18 eller senare.</p><div class="code-block"><span class="fn">npm</span> install -g @anthropic-ai/claude-code</div></div></div>
+  <div class="step"><div class="step-num">02</div><div><h3>Logga in</h3><p>Navigera till projektet och starta Claude Code.</p><div class="code-block"><span class="fn">cd</span> mitt-projekt &amp;&amp; <span class="fn">claude</span></div></div></div>
+  <div class="step"><div class="step-num">03</div><div><h3>Borja koda</h3><p>Skriv vad du vill ha hjalp med pa vanlig svenska eller engelska.</p></div></div>
+  </div>
+  </section>
+  <section>
+  <p class="section-label">// 03 - Anvandningsomraden</p>
+  <h2>Vad kan du anvanda det till?</h2>
+  <div class="features">
+  <div class="feature"><div class="feature-icon">&#129529;</div><h3>Refaktorering</h3><p>Modernisera gammal kod i hela kodbasen.</p></div>
+  <div class="feature"><div class="feature-icon">&#128027;</div><h3>Debuggning</h3><p>Beskriv felet pa svenska - Claude hittar och fixar det.</p></div>
+  <div class="feature"><div class="feature-icon">&#128221;</div><h3>Dokumentation</h3><p>Generera README-filer och teknisk dokumentation.</p></div>
+  <div class="feature"><div class="feature-icon">&#129514;</div><h3>Testskrivning</h3><p>Skriv och kor tester automatiskt.</p></div>
+  <div class="feature"><div class="feature-icon">&#128640;</div><h3>Nya features</h3><p>Implementera nya funktioner som passar din arkitektur.</p></div>
+<div class="feature"><div class="feature-icon">&#128269;</div><h3>Kodgranskning</h3><p>Lat Claude granska kod och ge feedback.</p></div>
+</div>
+  </section>
+  </main>
+  <footer><p>Byggd med karlek · <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank">docs.anthropic.com</a> · <a href="https://claude.ai" target="_blank">claude.ai</a></p></footer>
+  </body>
+  </html>
